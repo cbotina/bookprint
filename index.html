@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookPrint - Convert PDFs to Printable Books</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-book">Book</span><span class="logo-print">Print</span>
+            </div>
+            <p class="subtitle">Convert your PDFs into printable books for folding and binding</p>
+        </header>
+
+        <main>
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-content">
+                    <svg class="drop-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="drop-text">Drag and drop your PDF file here</p>
+                    <p class="drop-subtext">or click to browse</p>
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                </div>
+            </div>
+
+            <!-- File Info -->
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <div class="info-item">
+                    <span class="info-label">Input file:</span>
+                    <span class="info-value" id="inputFileName">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Pages:</span>
+                    <span class="info-value" id="pageCount">-</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <button class="btn btn-primary" id="processBtn" disabled>
+                    <span class="btn-text">Convert to Printable Book</span>
+                    <span class="btn-loader" style="display: none;"></span>
+                </button>
+                <button class="btn btn-secondary" id="clearBtn" style="display: none;">
+                    Clear
+                </button>
+            </div>
+
+            <!-- Status/Progress -->
+            <div class="status-container">
+                <h3>Status</h3>
+                <div class="status-box" id="statusBox">
+                    <p class="status-message">Ready to convert PDF to printable book format...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Print double-sided, fold in half, and bind to create your beautiful book</p>
+        </footer>
+    </div>
+
+    <!-- PDF-lib library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script>
+        // Check if PDFLib is loaded
+        window.addEventListener('load', () => {
+            if (typeof PDFLib === 'undefined') {
+                document.body.innerHTML = '<div style="padding: 40px; text-align: center;"><h1>Error</h1><p>Failed to load PDF library. Please check your internet connection.</p></div>';
+            }
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
+
