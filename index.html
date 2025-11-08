@@ -24,28 +24,25 @@
                         <polyline points="17 8 12 3 7 8"></polyline>
                         <line x1="12" y1="3" x2="12" y2="15"></line>
                     </svg>
-                    <p class="drop-text">Drag and drop your PDF file here</p>
-                    <p class="drop-subtext">or click to browse</p>
-                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                    <p class="drop-text">Drag and drop your PDF files here</p>
+                    <p class="drop-subtext">or click to browse (multiple files supported)</p>
+                    <input type="file" id="fileInput" accept=".pdf" multiple hidden>
                 </div>
             </div>
 
             <!-- File Info -->
             <div class="file-info" id="fileInfo" style="display: none;">
                 <div class="info-item">
-                    <span class="info-label">Input file:</span>
-                    <span class="info-value" id="inputFileName">-</span>
+                    <span class="info-label">Files selected:</span>
+                    <span class="info-value" id="fileCount">-</span>
                 </div>
-                <div class="info-item">
-                    <span class="info-label">Pages:</span>
-                    <span class="info-value" id="pageCount">-</span>
-                </div>
+                <div class="file-list" id="fileList"></div>
             </div>
 
             <!-- Action Buttons -->
             <div class="actions">
                 <button class="btn btn-primary" id="processBtn" disabled>
-                    <span class="btn-text">Convert to Printable Book</span>
+                    <span class="btn-text">Convert All to Printable Books</span>
                     <span class="btn-loader" style="display: none;"></span>
                 </button>
                 <button class="btn btn-secondary" id="clearBtn" style="display: none;">
